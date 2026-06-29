@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang ="en">
+    <head>
+        <title>
+            Unimatcher
+        </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="device=device-width", initial scale="1.0">
+        <style>
+            body {
+                background-color: #F4EFEA;
+                margin: 12px 24px;
+            }
+            h1 {
+                text-align:center;
+                font-style: Italic,Roboto, sans-serif;
+                color: #2A2421;
+            }
+            hr {
+                width:25%;
+            }
+            h2{
+                text-align: center;
+                font-style: Inter, Roboto, sans-serif;
+                font-size: 16px;
+                font-weight: 400;
+                margin-bottom: 30px;
+                color: #2A2421;
+            }
+            #exams {
+                color: #1C352D;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 24px;
+                margin-bottom: 24px;
+                border: 4px solid  #1E293B;
+                max-width: 1100px;
+                margin-left: auto;
+                margin-right: auto;
+                    }
+             h3 {
+                font-family: 'Inter', 'Segoe UI';
+             }
+             button {
+                text-align:center;
+                background-color: #E8C5C8;
+                color: #1E293B;
+                font-style: Inter, Roboto, sans-serif;
+                font-weight: 600;
+                border-radius: 8px;
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+
+             }
+             p {
+                color: #334155;
+             }
+            #subscores {
+                display:flex;
+                flex-direction: row;
+                justify-content: space-between;
+                margin-bottom: 50px;;
+            }
+            @media (max-width: 680px) {
+                #subscores {
+                    flex-wrap: wrap;
+                }
+                #Listening, #Reading, #Writing, #Speaking {
+                    width : 45%;
+                }
+
+                
+            }
+        </style>
+    </head>
+    <body>
+         <script src="./navbar.js"></script>
+        <h1>Find your university</h1>
+        <hr/>
+        <h2>Enter your scores to see which universities you can apply</h2>
+        <div id="exams">
+            <h3 style="font-family: 'Inter', 'Segoe UI'">Ielts</h3>
+            <input type="range" id="ieltsAverage" min="0" max="9" step="0.5" value="5.5" oninput="document.getElementById('score').textContent = this.value">
+            <span id="score">5.5</span>
+            <div id="subscores">
+                <div id="Listening">
+                    <h3>Listening</h3>
+                    <input type="range" id="listening" min="0" max="9" step="0.5" value="5.5" oninput="document.getElementById('subscore1').textContent = this.value">
+                    <span id="subscore1">5.5</span>
+                </div>
+                <div class="Reading">
+                    <h3>Reading</h3>
+                    <input type="range" id="reading" min="0" max="9" step="0.5" value="5.5" oninput="document.getElementById('subscore2').textContent = this.value">
+                    <span id="subscore2">5.5</span>
+                </div>
+                <div class="Writing">
+                    <h3>Writing</h3>
+                    <input type="range" id="writing" min="0" max="9" step="0.5" value="5.5" oninput="document.getElementById('subscore3').textContent = this.value">
+                    <span id="subscore3">5.5</span>
+                </div>
+                <div class="Speaking">
+                    <h3>Speaking</h3>
+                    <input type="range" id="speaking" min="0" max="9" step="0.5" value="5.5" oninput="document.getElementById('subscore4').textContent = this.value">
+                    <span id="subscore4">5.5</span>
+                </div>
+            </div>
+            <h3>SAT</h3>
+            <input type="range" id="SAT" min="0" max="1600" step="10" value="1200" oninput="document.getElementById('score2').textContent = this.value">
+            <span id="score2">1200</span>
+             <p style="font-family: 'Inter', 'Segoe UI', sans-serif;"><strong>Math only? Add 200 for your total score.</strong></p>
+        </div>
+        <button id="button">Find matching universities</button>
+        <div id="results"></div>
+        </div>
+    </body>
+    <script>
+
+        let ielts = document.getElementById('ieltsAverage')
+        let subscore1 = document.getElementById('listening')
+        let subscore2 = document.getElementById('reading')
+        let subscore3 = document.getElementById('writing')
+        let subscore4 = document.getElementById('speaking')
+        let subscores = document.getElementById('subscores')
+        let ieltsAverage = 5.5
+
+
+        subscores.addEventListener('input', function(){
+            function roundToNearestHalf(input) {
+            return Math.round(input * 2) / 2}
+             ieltsAverage = roundToNearestHalf((parseFloat(subscore1.value) + parseFloat(subscore2.value) + parseFloat(subscore3.value) + parseFloat(subscore4.value)) / 4)
+              document.getElementById('score').textContent = ieltsAverage.toFixed(1)
+
+
+        })
+        ielts.addEventListener('input', function(){
+            subscore1.value = ielts.value
+            subscore2.value = ielts.value
+            subscore3.value = ielts.value
+            subscore4.value = ielts.value
+            document.getElementById('subscore1').textContent = ielts.value
+            document.getElementById('subscore2').textContent = ielts.value
+            document.getElementById('subscore3').textContent = ielts.value
+            document.getElementById('subscore4').textContent = ielts.value
+            ieltsAverage = parseFloat(ielts.value)
+            document.getElementById('score').textContent = ielts.value
+        })
+        let SAT = document.getElementById('SAT')
+        let results = document.getElementById('results')
+
+        const universities = [
+            {
+            name : "WIUT",
+            type : "Private/International",
+            ielts : 6.0,
+            SAT : 770,
+            page : "wiut.html",
+            Price : "38 820 000 UZS",
+            Students : "medium",
+            Majors : ["BA (Hons) in International Relations and Law", "BSc (Hons) in Computer Science", "BSc (Hons) in Finance; BSc (Hons) in Economics and its Pathways", "BA (Hons) in Commercial Law", "BA (Hons) in Business Management and its Pathways"],
+            Scholarship : "https://www.wiut.uz/scholarship"
+
+            },
+            {
+                name : "Inha University in Tashkent",
+                type : "Private/International",
+                ielts : 5.0,
+                SAT : null,
+                page : "inha.html",
+                Price : "40,400,000 UZS -for SOCIE and 42,300,000 UZS - for SBL",
+                Students : "small",
+                Majors : ["There are three faculties offered in Inha university for undergraduate students: Korean program faculties: School of Computer and Information Engineering(SOCIE):1.Computer and Software Engineering(CSE);2.Information and Computer Engineering(ICE);School of Business and Logistics(SBL):1.Business Administration;2.Logistics Management", "UK Program Faculties:Information technology:1.Artificial Intelligence;2.Cyber Security;3.Data Engineering;Business management", "Italy Program Faculties:1.Computer Engineering(Data Science)"],
+                note: "SBL applicants must choose either Business Admin or Logistics — not both",
+                Scholarship : "https://inha.uz/prospective-students/admissions/scholarships/",
+                entryExams: "https://inha.uz/prospective-students/admissions/application-guideline/"
+
+            },
+            {
+               name : "Webster university in Tashkent",
+               type : "Private/International",
+               ielts : 5.5,
+               SAT : null,
+               page : "webster.html",
+               Price : "50,350,000 UZS (26,500,000 for Nursing/Biology/Chemistry/Psychology)",
+               Students : "medium",
+               Majors : ["Bachelors of Art degrees", "Bachelors of Education Degree", "Bachelor of Law Degree", "Bachelor of Science Degrees"],
+               Minors: ["Minor in Business", "Minor in Economics", "Minor in Film, Television and Video Production", "Minor in International Relations", "Minor in Media Studies", "Minor in Psychology"],
+               Scholarship : "Scholarship information not publicly available. Contact Webster admissions directly for details",
+
+            },
+            {
+               name : "MANAGEMENT DEVELOPMENT UNIVERSITY OF SINGAPORE",
+               ielts: "6.0",
+               SAT: null,
+               page: "mdis.html"
+            },
+            {
+
+               name : "British Management University (BMU)",
+               type : "Private/International",
+               ielts : 5.5,
+               SAT : null,
+               page : "bmu.html",
+               Price : "40,000,000 UZS (Foundation & Undergrad) / 42,000,000 UZS (Intl)",
+               Students : "small",
+               Majors : ["Foundation Programme", "BSc Management Information Systems", "Banking & Finance", "Digital Logistics"],
+               Scholarship : "https://bmu-tashkent.org/"
+
+            },
+
+
+        ]
+        let button = document.getElementById('button')
+        button.addEventListener('click', function(){
+            console.log('clicked, ieltsAverage:', ieltsAverage, 'SAT:', SAT.value)
+            results.innerHTML = ''
+
+            universities.forEach(function(uni){
+                if (ieltsAverage >= uni.ielts && (SAT.value >= uni.SAT || uni.SAT === null)){
+                    results.innerHTML += `<h3><a href="${uni.page}" target="_blank">${uni.name}</a></h3>`
+                }
+            })
+        })
+
+
+
+    
+    </script>
+</html>

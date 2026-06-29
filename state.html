@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./styles.css">
+    </head>
+    <style>
+        .roadmap {
+            display: grid;
+             grid-template-columns: repeat(2, 1fr);
+            }
+        .final {
+            display: grid;
+            grid-column: 1/-1;
+        }    
+
+    </style>
+    <body>
+        <main style="margin-top: 0px;">
+            <script src="./navbar.js"></script>
+            <h1>Not everyone starts this the same way — and that's fine.</h1>
+            <section class="main-content" style="margin-top: 25px;">
+                 <h2>Do you know your major?</h2>
+                 <div class="matches">
+                    <a class="cta primary" href="./yes.html">Yes, I know it</a>
+                    <a class="cta secondary" href="./no.html">Not, sure yet</a>
+                 </div>
+            </section>
+            <section class="roadmap">
+                <div class="decided">
+                    <p class=".dec" style="color: #5B6B5B; text-transform: uppercase;">Decided</p>
+                    <p style="font-weight: 900; font-size: 18px;">Choose one major, then we will calculate</p>
+                    <p style="color: #4A4540;">Enter your scores and see your real chances right away.</p>
+                </div>
+                <div class="undecided">
+                    <p class="undec" style="color: #6B2E33; text-transform: uppercase;">Undecided</p>
+                    <p style="font-weight: 900; font-size: 18px;">Browse, then calculate</p>
+                    <p style="color: #4A4540;">Explore majors first, check your chances once something clicks.</p>
+                </div>
+            </section>
+            <svg style="margin: auto;" width="1336" height="186" viewBox="0 0 1336 186" xmlns="http://www.w3.org/2000/svg">
+                 <path
+                 d="M 350.5 0 Q 439 80 667.5 155"
+                 fill="none"
+                 stroke="#5e6b5c"
+                 stroke-width="3"
+                 stroke-linecap="round"
+                 stroke-dasharray="10 9" />
+                 <path
+                 d="M 990.5 0 Q 902 80 672.5 155"
+                 fill="none"
+                 stroke="#643232"
+                 stroke-width="3"
+                 stroke-linecap="round"
+                 stroke-dasharray="10 9"/>
+                 <circle cx="670.5" cy="168" r="9.5" fill="#292421"/>
+                 <line x1="0" y1="183" x2="1336" y2="183" stroke="#e2e0d8" stroke-width="1"/>
+            </svg>
+            <section class="final">
+                <div class="destination">
+                    <p style="color: #E8C5C8; text-transform: uppercase;">Same destination</p>
+                    <p style="font-size: 20px; font-weight: 900;">See real chances and then decide</p>
+                    <p style="color: #C9C2B8;; font-weight: 800;">Contract and budget chances, by university without guessing or stressing</p>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
